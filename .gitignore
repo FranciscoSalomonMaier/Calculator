@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+
+# Arquivos gerados
+.next/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Arquivos do sistema
+.DS_Store
+
+*.txt
