@@ -1,5 +1,6 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Param, Post } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post } from "@nestjs/common";
 import { CalculatorService } from "./calculator.service.js";
+import { CalculateDto } from "./dto/calculate.dto.js";
 
 @Controller('calculator')
 export class CalculatorController {
@@ -15,7 +16,7 @@ export class CalculatorController {
     }
 
     @Get('test/:id')
-    test(@Param('id') id:number) {
+    test_1(@Param('id') id:number) {
         return {
             value: id,
             type: typeof id
@@ -24,29 +25,43 @@ export class CalculatorController {
 
     @Post('addition')
     @HttpCode(HttpStatus.OK)
-    addition(@Body() body: { a: number, b: number}) {
+    addition(@Body() body: CalculateDto) {
         const result = this.calculatorService.addition(body.a, body.b);
         return { result: result }; 
     }
 
     @Post('subtraction')
     @HttpCode(HttpStatus.OK)
-    subtraction(@Body() body: { a:number, b:number}) {
+    subtraction(@Body() body: CalculateDto) {
         const result = this.calculatorService.subtraction(body.a, body.b);
         return { result: result };
     }
 
     @Post('multiplication')
     @HttpCode(HttpStatus.OK)
-    multiplication(@Body() body: { a:number, b:number}) {
+    multiplication(@Body() body: CalculateDto) {
         const result = this.calculatorService.multiplication(body.a, body.b);
         return { result: result };
     }
 
     @Post('division')
     @HttpCode(HttpStatus.OK)
-    division(@Body() body: { a:number, b:number}) {
+    division(@Body() body: CalculateDto) {
         const result = this.calculatorService.division(body.a, body.b);
         return { result: result };
+    }
+
+    @Get('test_parse_int_pipe/:a/:b')
+    test_2(
+        @Param('a', ParseIntPipe) a: number,
+        @Param('b', ParseIntPipe) b: number
+    ) {
+        return {
+            a,
+            b,
+            typeA: typeof a,
+            typeB: typeof b,
+            result: this.calculatorService.addition(a, b)
+        }
     }
 }
