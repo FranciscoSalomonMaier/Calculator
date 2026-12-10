@@ -1,6 +1,7 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Post } from "@nestjs/common";
 import { CalculatorService } from "./calculator.service.js";
 import { CalculateDto } from "./dto/calculate.dto.js";
+import { SquareRootDto } from "./dto/square-root.dto.js";
 
 @Controller('calculator')
 export class CalculatorController {
@@ -49,6 +50,20 @@ export class CalculatorController {
     division(@Body() body: CalculateDto) {
         const result = this.calculatorService.division(body.a, body.b);
         return { result: result };
+    }
+
+    @Post('percentage')
+    @HttpCode(HttpStatus.OK)
+    percentage(@Body() body: CalculateDto) {
+        const result = this.calculatorService.percentage(body.a, body.b);
+        return { result: result };
+    }
+
+    @Post('square-root')
+    @HttpCode(HttpStatus.OK)
+    squareRoot(@Body() body: SquareRootDto) {
+        const result = this.calculatorService.squareRoot(body.a);
+        return result;
     }
 
     @Get('test_parse_int_pipe/:a/:b')
